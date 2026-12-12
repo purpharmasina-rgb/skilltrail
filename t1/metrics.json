@@ -1,0 +1,30 @@
+{
+  "image": "3000x4000",
+  "pixels": 12000000,
+  "alpha_opaque_pct": 13.696,
+  "alpha_semi_pct": 18.946,
+  "alpha_clear_pct": 67.358,
+  "corner_mean_alpha": {
+    "top_left": 0.0,
+    "top_right": 0.0,
+    "bottom_left": 0.0,
+    "bottom_right": 0.0
+  },
+  "edge_pixels": 177255,
+  "edge_mean_luma_on_black": 89.04,
+  "interior_mean_luma": 231.03,
+  "mask_components": 1,
+  "largest_component_px": 3735421,
+  "components_over_100px": 1,
+  "speck_px_total": 0,
+  "subject_bbox": [
+    344,
+    838,
+    2667,
+    3164
+  ],
+  "subject_bbox_pct_of_frame": [
+    77.4,
+    58.1
+  ]
+}
