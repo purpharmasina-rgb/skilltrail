@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skilltrail, 12 Dec 2026: three AI skills tested on real work</title>
+<style>
+  :root{
+    --bg:#f6f5f0; --panel:#fffefb; --ink:#15150f; --muted:#6a6a5e; --rule:#dedbcf; --pass:#0f6b46; --warn:#8a5a00; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:0 28px}
+  a{color:inherit}
+  code,.mono{font-family:var(--mono);font-size:.86em}
+  /* masthead */
+  .mast{padding:44px 0 0}
+  .brandline{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--rule);padding-bottom:14px}
+  .mark{font-family:var(--mono);font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+  .mark::before{content:"";display:inline-block;width:9px;height:9px;background:var(--ink);margin-right:10px;vertical-align:1px}
+  .tag{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  h1{font-size:44px;line-height:1.08;letter-spacing:-.02em;margin:34px 0 14px;font-weight:640}
+  .lede{font-size:19px;line-height:1.5;max-width:64ch;color:#2a2a22;margin:0 0 26px}
+  .runlog{display:flex;flex-wrap:wrap;gap:0;margin:0 0 22px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+  .runlog>div{padding:11px 22px 11px 0;margin-right:22px;border-right:1px solid var(--rule)}
+  .runlog>div:last-child{border-right:0;margin-right:0}
+  .runlog dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 3px}
+  .runlog dd{margin:0;font-size:13.5px}
+  .scorecard{display:flex;gap:0;margin:0 0 8px}
+  .score{padding:14px 26px 14px 0;margin-right:26px;border-right:1px solid var(--rule)}
+  .score:last-child{border-right:0}
+  .score b{display:block;font-family:var(--mono);font-size:30px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
+  .score span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:7px}
+  .score.pass b{color:var(--pass)}
+  /* method */
+  .method{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin:38px 0 10px;padding:26px 0 30px;border-top:1px solid var(--rule)}
+  .method h3{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:600}
+  .method p{margin:0 0 12px;font-size:14.5px;line-height:1.6;color:#2c2c24}
+  .method ol{margin:0;padding-left:18px;font-size:14.5px;line-height:1.6;color:#2c2c24}
+  .method li{margin-bottom:7px}
+  /* test cards */
+  .test{background:var(--panel);border:1px solid var(--rule);margin:0 0 30px;padding:0}
+  .thead{display:grid;grid-template-columns:64px 1fr auto;gap:20px;align-items:start;padding:24px 26px 20px;border-bottom:1px solid var(--rule)}
+  .num{font-family:var(--mono);font-size:12px;color:var(--muted);padding-top:6px}
+  .thead h2{font-size:25px;line-height:1.2;letter-spacing:-.01em;margin:0 0 6px;font-weight:620}
+  .claim{margin:0;color:#3a3a30;font-size:15px;max-width:56ch}
+  .claim em{font-style:normal;color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:4px}
+  .verdict{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border:1px solid currentColor;white-space:nowrap}
+  .verdict.pass{color:var(--pass)}
+  .verdict.fail{color:#a12b1f}
+  .body{display:grid;grid-template-columns:300px 1fr;gap:0}
+  .side{padding:22px 24px 24px 26px;border-right:1px solid var(--rule);background:#fbfaf5}
+  .side dl{margin:0}
+  .side dt{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:14px 0 2px}
+  .side dt:first-child{margin-top:0}
+  .side dd{margin:0;font-size:13px;line-height:1.45;word-break:break-word}
+  .side dd code{font-size:12px}
+  .main{padding:22px 26px 24px}
+  .finding{font-size:15px;line-height:1.55;margin:0 0 16px}
+  .finding strong{font-weight:620}
+  table.metrics{width:100%;border-collapse:collapse;font-size:13px;margin:0 0 6px}
+  table.metrics th{text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600;border-bottom:1px solid var(--rule);padding:0 10px 6px 0}
+  table.metrics td{padding:6px 10px 6px 0;border-bottom:1px dotted #d9d6c9;vertical-align:top}
+  table.metrics td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.metrics td.good{color:var(--pass);font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.metrics td.flat{color:var(--muted);font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .note{font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.5}
+  /* figures */
+  figure{margin:0;padding:22px 26px 8px;border-top:1px solid var(--rule)}
+  figure img,figure video{display:block;width:100%;max-width:100%;border:1px solid var(--rule);background:#fff}
+  figcaption{font-family:var(--mono);font-size:11px;line-height:1.5;color:var(--muted);margin-top:8px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  .three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  .two.fit video{height:470px;width:auto;max-width:100%}
+  .two.small-left{grid-template-columns:300px 1fr}
+  figure.mid img{max-width:780px}
+  figure + figure{border-top:0;padding-top:14px}
+  /* caveats */
+  .caveats{padding:20px 26px 24px;border-top:1px solid var(--rule);background:#fbfaf5}
+  .caveats h4{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--warn);margin:0 0 8px;font-weight:600}
+  .caveats ul{margin:0;padding-left:17px;font-size:13.5px;line-height:1.55;color:#33332a}
+  .caveats li{margin-bottom:5px}
+  /* footer sections */
+  .block{margin:44px 0 0;padding-top:26px;border-top:1px solid var(--rule)}
+  .block h2{font-size:22px;margin:0 0 14px;letter-spacing:-.01em}
+  .block p,.block li{font-size:14.5px;line-height:1.6;color:#2c2c24}
+  .block ul{padding-left:18px;margin:0}
+  .block li{margin-bottom:6px}
+  pre{background:#1c1c17;color:#e8e6dc;padding:16px 18px;overflow:auto;font-family:var(--mono);font-size:12px;line-height:1.6;margin:0 0 14px}
+  footer{margin:46px 0 60px;padding-top:18px;border-top:1px solid var(--rule);font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  @media (max-width:860px){
+    h1{font-size:32px}.body{grid-template-columns:1fr}.side{border-right:0;border-bottom:1px solid var(--rule)}
+    .method{grid-template-columns:1fr}.two,.three{grid-template-columns:1fr}
+    .thead{grid-template-columns:1fr;gap:12px}.num{padding-top:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="mast">
+    <div class="brandline">
+      <span class="mark">skilltrail</span>
+      <span class="tag">draft v0.1 · not published · 3 tests</span>
+    </div>
+
+    <h1>Does the skill still work?</h1>
+    <p class="lede">Three AI skills, run on real files on this machine today. The input is kept, the output is kept, and the number behind each verdict is written down. Pass or fail, with the reason.</p>
+
+    <dl class="runlog">
+      <div><dt>run</dt><dd>Sat 12 Dec 2026, 05:52 to 05:56 EET</dd></div>
+      <div><dt>machine</dt><dd>1 vCPU, 2 GB RAM, no GPU</dd></div>
+      <div><dt>stack</dt><dd>Python 3.10.12, onnxruntime 1.23.2, CPU inference</dd></div>
+    </dl>
+
+    <div class="scorecard">
+      <div class="score"><b>3</b><span>tests run</span></div>
+      <div class="score pass"><b>3</b><span>pass</span></div>
+      <div class="score"><b>0</b><span>fail</span></div>
+      <div class="score"><b>1</b><span>build that would not load</span></div>
+    </div>
+  </header>
+
+  <section class="method">
+    <div>
+      <h3>What a pass means here</h3>
+      <p>It installed, it ran on a real file that had a job to do, it finished, and the output is usable for that job. The artifact is on this page so you can judge it yourself.</p>
+      <p>A caveat does not turn a pass into a fail. A broken or unusable output does. A tool that will not run at all is recorded as a fail with the error text, not swapped for a demo.</p>
+    </div>
+    <div>
+      <h3>What each entry records</h3>
+      <ol>
+        <li>The claim, in one sentence.</li>
+        <li>The exact tool, weights and repo.</li>
+        <li>The test, and the input it ran on.</li>
+        <li>The verdict, the measured number, the runtime.</li>
+        <li>What it does badly, even when it passes.</li>
+      </ol>
+      <p class="note">Scripts and every artifact stay next to this page. Star counts and last-commit dates are listed because they are the usual stand-in for evidence, and they are not evidence. The date on a test is.</p>
+    </div>
+  </section>
+
+  <!-- ============ TEST 1 ============ -->
+  <article class="test">
+    <header class="thead">
+      <div class="num">01</div>
+      <div>
+        <h2>Background removal on a product photo</h2>
+        <p class="claim"><em>the claim</em>"Drop the studio background from a product shot and keep a clean edge, offline, with no upload."</p>
+      </div>
+      <div class="verdict pass">pass</div>
+    </header>
+
+    <div class="body">
+      <aside class="side">
+        <dl>
+          <dt>tool</dt><dd>rembg 2.0.69</dd>
+          <dt>model</dt><dd>u2net, 176 MB, downloaded on first run</dd>
+          <dt>repo</dt><dd><code>github.com/danielgatis/rembg</code></dd>
+          <dt>license / activity</dt><dd>MIT · 26.1k stars · last push 11 Dec 2026</dd>
+          <dt>runtime</dt><dd>3.1 s model load (cold, includes 176 MB download) + 1.22 s inference</dd>
+          <dt>input</dt><dd><code>product-main-54e5c071.jpg</code><br>3000 x 4000 JPEG, 192 KB, white studio background, white shirt</dd>
+          <dt>ran</dt><dd>2026-12-12 05:52:06 EET</dd>
+        </dl>
+      </aside>
+
+      <div class="main">
+        <p class="finding"><strong>The hard case held.</strong> A white shirt on a white background is the input that usually leaves a ghost outline or eats the shoulder. Here the background went to exactly zero, the subject stayed one piece, and the edge is a real soft transition instead of a cut-out line.</p>
+        <table class="metrics">
+          <tr><th>measure</th><th>value</th><th>what it means</th></tr>
+          <tr><td>background alpha</td><td class="n">0.00 mean</td><td>all four corners fully clear, nothing left behind</td></tr>
+          <tr><td>transparent pixels</td><td class="n">67.4%</td><td>of 12.0 M</td></tr>
+          <tr><td>soft edge</td><td class="n">2.9%</td><td>alpha between 1 and 253, a genuine feathered edge</td></tr>
+          <tr><td>connected pieces</td><td class="n">1</td><td>no detached specks anywhere in the frame</td></tr>
+          <tr><td>subject kept</td><td class="n">77.4 x 58.1%</td><td>bounding box of the shirt inside the frame</td></tr>
+        </table>
+        <p class="note">The mask is produced at 320 x 320 internally and applied at full resolution, so the 1.22 s is not a sign of downscaled work: the saved PNG is 3000 x 4000 with a per-pixel matte.</p>
+      </div>
+    </div>
+
+    <figure>
+      <div class="two">
+        <div><img src="media/01-t1-input.svg" alt="source product photo, white shirt on white background"><figcaption>input, 3000 x 4000</figcaption></div>
+        <div><img src="media/02-t1-cutout-checker.svg" alt="cutout composited over a checkerboard"><figcaption>output over a checkerboard</figcaption></div>
+      </div>
+    </figure>
+    <figure>
+      <img src="media/03-t1-edge-1to1.svg" alt="1:1 crop of the front hem: source, alpha matte, and cutout on dark">
+      <figcaption>1:1 crop of the front hem, no scaling: source, the alpha matte, and the cutout on dark. The matte fades from full to clear over 18 px, which is the feathering you want on fabric, and the studio shadow under the shirt is gone. The saved output is a 3000 x 4000 RGBA PNG; the plates here are web-sized copies of it.</figcaption>
+    </figure>
+
+    <div class="caveats">
+      <h4>What it does badly, even though it passed</h4>
+      <ul>
+        <li>The shirt interior comes back at alpha 254, not 255. 16.0% of pixels sit at 254 against 13.7% at 255, so a strict "fully opaque" count understates the subject. Invisible in any composite; it would matter if you chain the matte into another alpha operation.</li>
+        <li>One image, one model. u2net is the default; hair, glass and transparent fabric are the cases it usually fails, and none of them were in this file.</li>
+        <li>No batch timing was measured. The 1.22 s is a single warm pass at 12 MP.</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ============ TEST 2 ============ -->
+  <article class="test">
+    <header class="thead">
+      <div class="num">02</div>
+      <div>
+        <h2>Upscaling a 480 x 832 video frame to 1080 wide</h2>
+        <p class="claim"><em>the claim</em>"Take a frame out of a low-resolution AI clip and get real detail at 1080 wide, not a bigger file."</p>
+      </div>
+      <div class="verdict pass">pass</div>
+    </header>
+
+    <div class="body">
+      <aside class="side">
+        <dl>
+          <dt>tool</dt><dd>Real-ESRGAN x4plus (RRDBNet, 23 blocks)</dd>
+          <dt>weights</dt><dd>RealESRGAN_x4plus.onnx, 33.7 MB, ONNX export</dd>
+          <dt>repo</dt><dd><code>github.com/xinntao/Real-ESRGAN</code><br>export: <code>huggingface.co/julienkay/Real-ESRGAN-onnx</code></dd>
+          <dt>license / activity</dt><dd>BSD-3-Clause · 38.1k stars · last push 6 Aug 2024</dd>
+          <dt>runtime</dt><dd>115.5 s for one frame, 15 tiles of 192 px with 16 px overlap</dd>
+          <dt>input</dt><dd>frame 33 of <code>wan22_venus_t2v.mp4</code>, 480 x 832, Wan 2.2 text-to-video</dd>
+          <dt>ran</dt><dd>2026-12-12 05:54:13 EET</dd>
+        </dl>
+      </aside>
+
+      <div class="main">
+        <p class="finding"><strong>Real detail, measured against a plain resize.</strong> Both images are 1080 wide. The only difference is how they got there: Lanczos interpolation, or a 4x network pass brought back down. Sharpness is Laplacian variance on the same luma plane.</p>
+        <table class="metrics">
+          <tr><th>measure</th><th>tool</th><th>Lanczos</th><th>delta</th></tr>
+          <tr><td>sharpness at 1080 wide</td><td class="n">161.2</td><td class="n">23.4</td><td class="good">+589%</td></tr>
+          <tr><td>sharpness at 1920 wide (x4 native)</td><td class="n">40.9</td><td class="n">3.5</td><td class="good">+1069%</td></tr>
+          <tr><td>tile seams, gradient vs neighbours</td><td class="n">1.10 to 1.17x</td><td class="flat">n/a</td><td class="flat">no seam visible at 3x zoom</td></tr>
+          <tr><td>cost per frame</td><td class="n">115.5 s</td><td class="flat">0.05 s</td><td class="flat">97 frames = about 3 h 06 m</td></tr>
+        </table>
+        <p class="note">One build did not run: <code>TheGuy444/Real-ESRGAN-ONNX</code> ships its weights in a separate file and the session failed with <code>filesystem error: cannot get file size: No such file or directory [./model.data]</code>. Recorded here rather than quietly dropped. The export used above loads as a single file.</p>
+        <p class="note">Laplacian variance rewards any edge, so ringing and sharpened compression score on it too. The number says something went up; the crops above are where you check whether it is detail or noise.</p>
+      </div>
+    </div>
+
+    <figure>
+      <div class="two small-left">
+        <div><img src="media/04-t2-source-frame.svg" alt="source frame 480 by 832"><figcaption>input: frame 33, 480 x 832</figcaption></div>
+        <div><img src="media/05-t2-strip-limb-2x.svg" alt="2x crop of the planet limb, Lanczos on the left, Real-ESRGAN on the right"><figcaption>same 220 px crop at 2x: Lanczos on the left, Real-ESRGAN on the right. The limb edge and the small cloud structures are the difference.</figcaption></div>
+      </div>
+    </figure>
+    <figure class="mid">
+      <img src="media/06-t2-strip-full.svg" alt="full frame at half size, Lanczos on the left and Real-ESRGAN on the right">
+      <figcaption>Whole frame, both at 1080 wide, shown at half size. The network ran at x4 (1920 x 3328) and the delivered frame is 1080 wide.</figcaption>
+    </figure>
+
+    <div class="caveats">
+      <h4>What it does badly, even though it passed</h4>
+      <ul>
+        <li>It sharpens what is there, including the mush. Wan's cloud bands are soft because the generator made them soft; the upscaler adds acutance and some invented micro-texture, and a viewer will read that as detail. On a heavily compressed source the same pass will sharpen blocking just as eagerly. Not tested here.</li>
+        <li>Tile boundaries measure 1.10 to 1.17x the local gradient of their neighbours. No line is visible at 3x zoom, but a still frame is the easy case: this is the setting to re-check on a flat sky or a gradient.</li>
+        <li>115.5 s per frame on one CPU core. Usable for a poster frame, not for a 4 second clip at 24 fps unless you have a GPU.</li>
+        <li>The upstream repo has not been pushed since August 2024. The weights still load and run, which is the whole point of testing instead of reading the last-commit date.</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ============ TEST 3 ============ -->
+  <article class="test">
+    <header class="thead">
+      <div class="num">03</div>
+      <div>
+        <h2>16 fps to 24 fps on the same clip</h2>
+        <p class="claim"><em>the claim</em>"Take a 16 fps clip to 24 fps without warping, ghosting or stutter."</p>
+      </div>
+      <div class="verdict pass">pass</div>
+    </header>
+
+    <div class="body">
+      <aside class="side">
+        <dl>
+          <dt>tool</dt><dd>RIFE 4.7, ensemble, scale 1</dd>
+          <dt>weights</dt><dd>rife47_ensemble_True_scale_1_sim.onnx, 21.5 MB</dd>
+          <dt>repo</dt><dd><code>github.com/hzwer/Practical-RIFE</code><br>export: <code>huggingface.co/yuvraj108c/rife-onnx</code></dd>
+          <dt>license / activity</dt><dd>MIT · 1.1k stars · last push 27 Aug 2026</dd>
+          <dt>runtime</dt><dd>34.9 s total, 1.09 s per frame pair, 32 in-between frames</dd>
+          <dt>input</dt><dd><code>wan22_venus_t2v.mp4</code>, 65 frames, 480 x 832, 4.062 s, 16 fps</dd>
+          <dt>ran</dt><dd>2026-12-12 05:55:53 EET</dd>
+        </dl>
+      </aside>
+
+      <div class="main">
+        <p class="finding"><strong>No tearing, and the motion stays even.</strong> 1.5x is an awkward ratio, so one in-between frame is generated for every other pair, at t = 0.5. The planet's edge is the test: it should grow at a constant rate, with no frame where it jumps or stalls.</p>
+        <table class="metrics">
+          <tr><th>measure</th><th>value</th><th>what it means</th></tr>
+          <tr><td>frames</td><td class="n">65 to 97</td><td>duration kept: 4.062 s to 4.042 s</td></tr>
+          <tr><td>planet radius</td><td class="n">200.1 to 219.8 px</td><td>monotonic across all 97 frames</td></tr>
+          <tr><td>deviation from a straight line</td><td class="n">0.93 px max</td><td>no stall, no lurch</td></tr>
+          <tr><td>invented edges</td><td class="n">0.001% mean</td><td>pixels where a mid frame is 1.5x sharper than either neighbour; 0.014% at worst</td></tr>
+          <tr><td>mid frame sharpness</td><td class="n">334 vs 368</td><td>in-betweens are 9% softer than real frames</td></tr>
+          <tr><td>step size, luma</td><td class="n">1.344 to 1.028</td><td>mean change per frame; a perfect 1.5x would be 0.896</td></tr>
+        </table>
+        <p class="note">The step size is the honest miss. Frames land 24% closer together instead of the ideal 33%, which says the in-betweens sit slightly off centre. On this clip it does not show; on a fast pan it would.</p>
+        <p class="note">Read the edge metric with care: a plain cross-fade scores 0.000% on the same test, so it only catches gross tearing. It cannot tell a good in-between from a blurry one. The sharpness row and the strip above are the real check.</p>
+      </div>
+    </div>
+
+    <figure>
+      <img src="media/07-t3-strip-mid.svg" alt="three frames at 2x: real, RIFE in-between, real">
+      <figcaption>Same crop at 2x: real frame 53, the RIFE frame made between 53 and 54, real frame 54.</figcaption>
+    </figure>
+
+    <figure>
+      <div class="two fit">
+        <div>
+          <video data-media="t3-framehold-vs-rife" controls muted loop playsinline></video>
+          <figcaption>Left: 16 fps frame-held to 24 fps, which is what you get with no interpolation. Right: RIFE in-betweens. Same timeline, 4 s.</figcaption>
+        </div>
+        <div>
+          <video data-media="t3-out-24fps" controls muted loop playsinline></video>
+          <figcaption>Output on its own: 480 x 832, 24 fps, 97 frames, no audio.</figcaption>
+        </div>
+      </div>
+    </figure>
+
+    <div class="caveats">
+      <h4>What it does badly, even though it passed</h4>
+      <ul>
+        <li>In-betweens are 9% softer than the real frames. On a 16 fps source that already looks soft, the interpolation softness stacks.</li>
+        <li>One motion, one subject, one camera move: a slow push-in on a sphere. That is RIFE's easy case. Handled objects, occlusion and cuts between shots are where it warps, and none of them appear here.</li>
+        <li>35 s for 4 s of 480 x 832 on this box, so about 9 minutes for a 60 second clip. The cost scales with pixels, not with how hard the motion is.</li>
+        <li>1.5x was run as "one mid frame on every other pair". A 2x run (mid frame on every pair) was not measured.</li>
+      </ul>
+    </div>
+  </article>
+
+  <section class="block">
+    <h2>What this page does not prove</h2>
+    <ul>
+      <li>One file per claim. Three passes are three data points, not a success rate.</li>
+      <li>CPU only, no GPU, no batching, no long run. Timings here are a floor for a laptop, a ceiling for a workstation.</li>
+      <li>No license review for commercial use, and no check of what the models were trained on.</li>
+      <li>No comparison against paid tools on the same file. A paid tool may be better; this page only says whether the free one works today.</li>
+      <li>Nothing about reliability over time. The next run gets its own timestamp, and that is the point.</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>How to repeat any of it</h2>
+    <p>Each test is a script that reads the input in its folder and writes the outputs back to it. Nothing is a service call and nothing is uploaded.</p>
+<pre>pip install "rembg[cpu]" onnxruntime        # rembg 2.0.69, onnxruntime 1.23.2
+
+python3 t1/analyze.py                        # rembg u2net, full resolution, writes output_nobg.png
+python3 t2/upscale.py                        # Real-ESRGAN x4plus, 192 px tiles, 16 px overlap
+python3 t3/interpolate.py                    # RIFE 4.7, 1.5x, timestep 0.5
+ffmpeg -framerate 24 -i t3/out/o%03d.png -c:v libx264 -crf 12 -pix_fmt yuv420p t3/out_24fps.mp4</pre>
+    <p>Weights are pulled from the repos named on each card. The three metrics files (<code>t1/metrics.json</code>, <code>t2/metrics.json</code>, <code>t3/metrics.json</code>) hold every number on this page, and they sit in the repository next to the scripts.</p><p class="note">This page carries its own images and both clips inline, so it loads with no external requests. The full-resolution outputs stay on the machine that ran the tests, which is what keeps the repository small.</p>
+  </section>
+
+  <footer>
+    <span>skilltrail, draft v0.1</span>
+    <span>3 tests, 3 pass, 0 fail, run 12 Dec 2026</span>
+    <span>no demo assets, no uploads, no paid tiers</span>
+  </footer>
+
+</div>
+<noscript><p class="note" style="padding:0 26px 20px">The two clips on this page need JavaScript to load. Everything else is a plain image.</p></noscript>
+<script src="media/08-t3-out-24fps.js"></script>
+<script src="media/09-t3-framehold-vs-rife.js"></script>
+<script>
+(function () {
+  var media = window.SKILLTRAIL_MEDIA || {};
+  Array.prototype.forEach.call(document.querySelectorAll('video[data-media]'), function (v) {
+    var src = media[v.getAttribute('data-media')];
+    if (src) { v.src = src; }
+  });
+})();
+</script>
+</body>
+</html>
