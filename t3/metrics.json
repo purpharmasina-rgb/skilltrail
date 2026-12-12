@@ -1,0 +1,30 @@
+{
+  "source_fps": 16,
+  "target_fps": 24,
+  "frames_in": 65,
+  "frames_out": 97,
+  "duration_in_s": 4.062,
+  "duration_out_s": 4.042,
+  "mids_generated": 32,
+  "inference_s": 34.9,
+  "per_pair_s": 1.09,
+  "step_size_luma": {
+    "input_16fps_mean": 1.344,
+    "input_16fps_max": 1.952,
+    "output_24fps_mean": 1.028,
+    "output_24fps_max": 1.952,
+    "output_p95": 1.641
+  },
+  "planet_radius_px": {
+    "first": 200.1,
+    "last": 219.8,
+    "max_abs_residual_from_linear": 0.93,
+    "max_abs_2nd_difference": 0.4,
+    "monotonic": true
+  },
+  "sharpness_mid_frames": 334.1,
+  "sharpness_real_frames": 367.5,
+  "tear_pct_rife_mean": 0.001,
+  "tear_pct_rife_max": 0.014,
+  "tear_pct_crossfade_control_mean": 0.0
+}
