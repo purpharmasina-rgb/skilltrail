@@ -1,0 +1,18 @@
+{
+  "source": "480x832",
+  "tool_output": "1920x3328",
+  "delivered": "1080x1872",
+  "tiles": 15,
+  "tile_px": 192,
+  "overlap_px": 16,
+  "model_load_s": 0.46,
+  "inference_s": 115.54,
+  "sharpness_laplacian_var": {
+    "at_1080_tool": 161.2,
+    "at_1080_lanczos_baseline": 23.4,
+    "at_1920_tool_x4": 40.9,
+    "at_1920_lanczos_baseline": 3.5,
+    "at_1080_gain_pct": 588.9,
+    "at_1920_gain_pct": 1068.6
+  }
+}
