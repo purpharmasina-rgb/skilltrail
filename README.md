@@ -4,7 +4,7 @@ One page that says whether an AI skill still works today, on a real file, with t
 
 Stars and last-commit dates say what people thought of a repo. They do not say it ran this week. This repo is the other thing: three skills, run on real inputs, pass or fail with the reason, and the artifact on the page so you can judge it yourself.
 
-Open `index.html`, or the GitHub Pages URL once Pages is enabled on this repo (Settings, Pages, deploy from the default branch root).
+Published at **https://purpharmasina-rgb.github.io/skilltrail/** (GitHub Pages, default branch root).
 
 ## Edition 1, 12 Dec 2026
 
@@ -52,4 +52,4 @@ One file per claim, so three passes are three data points and not a success rate
 
 ## Status
 
-Draft. The name is a working name until skilltrail.dev exists.
+Edition 1 is published and dated 12 Dec 2026. The name is a working name until skilltrail.dev exists. The next edition gets its own timestamp, and that is the point.
